@@ -1,6 +1,6 @@
-import 'package:servi_drive_driver/core/storage/shared/shared_pref.dart';
-import 'package:servi_drive_driver/router/router.dart';
 import 'package:flutter/cupertino.dart';
+
+import '../../storage/shared/shared_pref.dart';
 
 abstract class ApiErrorMethod {
   static void invalidSessionToken({required BuildContext context}) {

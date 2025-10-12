@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
-import 'package:servi_drive_driver/core/model/trip_data.dart';
-import 'package:servi_drive_driver/core/resource/cubit_status_manager.dart';
 
-import '../../domain/entity/my_trips_response_entity.dart';
+import '../../../../../../core/model/trip_data.dart';
+import '../../../../../../core/resource/cubit_status_manager.dart';
+import '../../../domain/entity/response/my_trips_response_entity.dart';
 
-class DriverHomeState extends Equatable {
+class PendingTripsState extends Equatable {
   final String error;
   final CubitStatus status;
   final MyTripsResponseEntity? entity;
@@ -12,7 +12,7 @@ class DriverHomeState extends Equatable {
   final bool hasReachedMax;
   final List<TripData> trips;
 
-  const DriverHomeState({
+  const PendingTripsState({
     required this.error,
     required this.status,
     this.entity,
@@ -21,8 +21,8 @@ class DriverHomeState extends Equatable {
     required this.trips,
   });
 
-  factory DriverHomeState.initial() {
-    return const DriverHomeState(
+  factory PendingTripsState.initial() {
+    return const PendingTripsState(
       entity: null,
       error: '',
       status: CubitStatus.initial,
@@ -32,7 +32,7 @@ class DriverHomeState extends Equatable {
     );
   }
 
-  DriverHomeState copyWith({
+  PendingTripsState copyWith({
     String? error,
     CubitStatus? status,
     MyTripsResponseEntity? entity,
@@ -40,7 +40,7 @@ class DriverHomeState extends Equatable {
     bool? hasReachedMax,
     List<TripData>? trips,
   }) {
-    return DriverHomeState(
+    return PendingTripsState(
       error: error ?? this.error,
       status: status ?? this.status,
       entity: entity ?? this.entity,
@@ -51,7 +51,6 @@ class DriverHomeState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [error, status, entity, currentPage, hasReachedMax, trips];
+  List<Object?> get props =>
+      [error, status, entity, currentPage, hasReachedMax, trips];
 }
-
-

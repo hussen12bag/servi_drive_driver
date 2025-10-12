@@ -1,6 +1,7 @@
-import 'package:servi_drive_driver/core/resource/color_manager.dart';
-import 'package:servi_drive_driver/core/resource/size_manager.dart';
 import 'package:flutter/material.dart';
+
+import '../../resource/color_manager.dart';
+import '../../resource/size_manager.dart';
  
 
 ///

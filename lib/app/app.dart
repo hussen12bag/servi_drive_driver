@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 import '../core/helper/location_helper.dart';
+import '../core/storage/shared/shared_pref.dart';
 import '../core/theme/app_theme.dart';
 import '../router/router.dart';
 import 'dart:ui' as ui;
@@ -28,6 +29,8 @@ class _ServiDriveDriverState extends State<ServiDriveDriver> {
 
   @override
   void initState() {
+    print(AppSharedPreferences.getToken());
+    print('-------------------09094');
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
     ]);

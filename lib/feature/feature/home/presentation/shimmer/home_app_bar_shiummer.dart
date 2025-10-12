@@ -1,9 +1,12 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:servi_drive_driver/core/widget/container/shimmer_container.dart';
 
 import '../../../../../core/resource/color_manager.dart';
 import '../../../../../core/resource/size_manager.dart';
+import '../../../../../core/storage/shared/shared_pref.dart';
 import '../../../../../core/widget/text/app_text_widget.dart';
+import '../../../../../router/router.dart';
 
 class HomeAppBarShimmer extends StatelessWidget {
   const HomeAppBarShimmer({super.key});
@@ -36,6 +39,16 @@ class HomeAppBarShimmer extends StatelessWidget {
           ShimmerContainer(width: AppWidthManager.w20, height: AppHeightManager.h1point8),
 
           ],
+        ),
+        InkWell(
+          child: Icon(Icons.exit_to_app,color: AppColorManager.white,),
+          onTap: () {
+            AppSharedPreferences.clear();
+            Navigator.of(context).pushNamedAndRemoveUntil(
+              RouteNamedScreens.login,
+                  (route) => false,
+            );
+          },
         )
       ],
     );

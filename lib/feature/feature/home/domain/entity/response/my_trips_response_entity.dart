@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import '../../../../../../core/model/trip_data.dart';
+import '../../../../../../../core/model/trip_data.dart';
 
 MyTripsResponseEntity myTripsResponseEntityFromJson(String str) => MyTripsResponseEntity.fromJson(json.decode(str));
 String myTripsResponseEntityToJson(MyTripsResponseEntity data) => json.encode(data.toJson());

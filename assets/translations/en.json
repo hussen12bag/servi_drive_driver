@@ -38,6 +38,9 @@
   "passwordResetSuccessfully": "Your password has been reset successfully!",
   "verificationCode": "Verification Code",
   "newPassword": "New Password",
-  "resetNow": "Reset Now"
+  "resetNow": "Reset Now",
+  "make new offers today"  : "Make New Offers Today",
+  "trips" : "Trips",
+  "urgentTrips" : "Urgent Trips"
 
 }

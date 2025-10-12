@@ -1,7 +1,8 @@
-import 'package:servi_drive_driver/core/resource/color_manager.dart';
-import 'package:servi_drive_driver/core/resource/size_manager.dart';
 import 'package:dotted_button/dotted_button.dart';
 import 'package:flutter/cupertino.dart';
+
+import '../../resource/color_manager.dart';
+import '../../resource/size_manager.dart';
 
 ///
 /// created by eng hussaen baghdadi ***

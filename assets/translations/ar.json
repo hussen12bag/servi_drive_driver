@@ -39,6 +39,9 @@
   "passwordResetSuccessfully": "تم إعادة تعيين كلمة المرور بنجاح!",
   "verificationCode": "رمز التحقق",
   "newPassword": "كلمة المرور الجديدة",
-  "resetNow": "إعادة التعيين الآن"
+  "resetNow": "إعادة التعيين الآن",
+  "make new offers today" : "قدّم عروضًا جديدة اليوم",
+  "trips" : "الرحلات",
+  "urgentTrips" : "الرحلات العاجلة"
 
 }

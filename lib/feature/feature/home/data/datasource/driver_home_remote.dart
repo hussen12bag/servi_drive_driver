@@ -3,7 +3,10 @@ import 'package:servi_drive_driver/core/api/api_error/api_status_code.dart';
 import 'package:servi_drive_driver/core/api/api_links.dart';
 import 'package:servi_drive_driver/core/api/api_methods.dart';
 
-import '../../domain/entity/my_trips_response_entity.dart';
+import '../../domain/entity/request/edit_profile_request_entity.dart';
+import '../../domain/entity/request/upload_profile_image_request_entity.dart';
+import '../../domain/entity/response/my_trips_response_entity.dart';
+import '../../domain/entity/response/profile_response_entity.dart';
 
 abstract class DriverHomeRemote {
   Future<MyTripsResponseEntity> getAvailableTrips({
@@ -12,6 +15,9 @@ abstract class DriverHomeRemote {
     required int limit,
     List<int>? status,
   });
+  Future<ProfileResponseEntity> getProfile();
+  Future<bool> uploadProfileImage({required UploadProfileImageRequestEntity entity});
+  Future<bool> editProfile({required EditProfileRequestEntity entity});
 }
 
 class DriverHomeRemoteImplement extends DriverHomeRemote {
@@ -31,6 +37,43 @@ class DriverHomeRemoteImplement extends DriverHomeRemote {
 
     if (ApiStatusCode.success().contains(response.statusCode)) {
       return myTripsResponseEntityFromJson(response.body);
+    } else {
+      throw ApiServerException(response: response);
+    }
+  }
+
+
+  @override
+  Future<ProfileResponseEntity> getProfile() async {
+    final response =
+    await ApiMethods().get(url: ApiGetUrl.profile);
+
+    if (ApiStatusCode.success().contains(response.statusCode)) {
+      return profileResponseEntityFromJson(response.body);
+    } else {
+      throw ApiServerException(response: response);
+    }
+  }
+
+  @override
+  Future<bool> uploadProfileImage({required UploadProfileImageRequestEntity entity}) async {
+    final response =
+    await ApiMethods().put(url: ApiPutUrl.uploadProfileImage, body: entity.toJson(), query: {});
+
+    if (ApiStatusCode.success().contains(response.statusCode)) {
+      return true;
+    } else {
+      throw ApiServerException(response: response);
+    }
+  }
+
+  @override
+  Future<bool> editProfile({required EditProfileRequestEntity entity}) async {
+    final response =
+    await ApiMethods().put(url: ApiPutUrl.editProfile, body: entity.toJson(), query: {});
+
+    if (ApiStatusCode.success().contains(response.statusCode)) {
+      return true;
     } else {
       throw ApiServerException(response: response);
     }

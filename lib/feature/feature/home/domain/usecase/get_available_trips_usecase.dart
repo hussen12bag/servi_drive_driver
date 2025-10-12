@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:servi_drive_driver/core/api/api_error/api_failures.dart';
 
-import '../entity/my_trips_response_entity.dart';
+import '../entity/response/my_trips_response_entity.dart';
 import '../repository/driver_home_repository.dart';
 
 class GetAvailableTripsUseCase {

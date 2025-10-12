@@ -1,11 +1,13 @@
-import 'package:servi_drive_driver/core/resource/color_manager.dart';
-import 'package:servi_drive_driver/core/resource/font_manager.dart';
-import 'package:servi_drive_driver/core/resource/size_manager.dart';
-import 'package:servi_drive_driver/core/widget/button/main_app_button.dart';
-import 'package:servi_drive_driver/core/widget/text/app_text_widget.dart';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
+import '../../resource/color_manager.dart';
+import '../../resource/font_manager.dart';
+import '../../resource/size_manager.dart';
+import '../button/main_app_button.dart';
+import '../text/app_text_widget.dart';
 
 
 void showWheelDatePicker({
