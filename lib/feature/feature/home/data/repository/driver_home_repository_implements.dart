@@ -1,8 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:servi_drive_driver/core/api/api_error/api_failures.dart';
 import 'package:servi_drive_driver/core/api/connector.dart';
+import 'package:servi_drive_driver/core/model/trip_data.dart';
 
 import '../../domain/entity/request/edit_profile_request_entity.dart';
+import '../../domain/entity/request/make_offer_request_entity.dart';
 import '../../domain/entity/request/upload_profile_image_request_entity.dart';
 import '../../domain/entity/response/my_trips_response_entity.dart';
 import '../../domain/entity/response/profile_response_entity.dart';
@@ -59,6 +61,26 @@ class DriverHomeRepositoryImplements implements DriverHomeRepository {
       return Connector<bool>().connect(
         remote: () async {
           final result = await remote.editProfile(entity: entity);
+          return Right(result);
+        },
+      );
+    }
+
+    @override
+    Future<Either<ApiFailure, TripData>> getTripDetails({required String tripId}) async {
+      return Connector<TripData>().connect(
+        remote: () async {
+          final result = await remote.getTripDetails(tripId: tripId);
+          return Right(result);
+        },
+      );
+    }
+
+    @override
+    Future<Either<ApiFailure, bool>> makeOffer({required MakeOfferRequestEntity entity}) async {
+      return Connector<bool>().connect(
+        remote: () async {
+          final result = await remote.makeOffer(entity: entity);
           return Right(result);
         },
       );

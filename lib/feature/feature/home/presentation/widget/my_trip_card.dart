@@ -27,10 +27,10 @@ class MyTripCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        // Navigator.of(context).pushNamed(
-        //   RouteNamedScreens.tripDetails,
-        //   arguments: trip.id,
-        // );
+        Navigator.of(context).pushNamed(
+          RouteNamedScreens.tripDetails,
+          arguments: trip.id,
+        );
       },
       child: DecoratedContainer(
         margin: EdgeInsets.only(bottom: AppHeightManager.h1point8),

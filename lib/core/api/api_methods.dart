@@ -1,3 +1,52 @@
+/// Enhanced API Methods with Comprehensive Logging
+/// 
+/// This class provides HTTP methods (GET, POST, PUT, DELETE, PATCH) with detailed logging:
+/// 
+/// Features:
+/// - 📡 Request counter for tracking API calls
+/// - ⏰ Timestamp for each request/response
+/// - 🌐 Complete URL logging
+/// - 📋 Request/Response headers (with sensitive data masking)
+/// - 📦 Request/Response body formatting
+/// - ✅ Status code indicators with emojis
+/// - 📊 Response size information
+/// - 🚀 Clear separation between different API calls
+/// 
+/// Usage:
+/// ```dart
+/// final api = ApiMethods();
+/// final response = await api.get(url: 'users');
+/// ```
+/// 
+/// Logging Output Example:
+/// ```
+/// 🚀======================================================================🚀
+/// 📡 API REQUEST #1 - GET
+/// ℹ️  Fetching data from server
+/// 🚀======================================================================🚀
+/// ⏰ TIMESTAMP: 2024-01-15 10:30:45.123
+/// 
+/// 🌐 URL:
+///    https://api.example.com/users
+/// 
+/// 📋 REQUEST HEADERS:
+///    Content-type: application/json
+///    Authorization: Bearer ***1234
+/// 
+/// 📥 RESPONSE:
+///    Status Code: 200
+///    Status Message: OK
+///    ✅ Status: SUCCESS
+/// 
+/// 📦 RESPONSE BODY:
+///    {
+///      "data": [...]
+///    }
+/// 
+/// 📊 RESPONSE SIZE: 1024 characters
+/// 🚀======================================================================🚀
+/// ```
+/// 
 /// created by eng nour othman ***
 import 'dart:convert';
 import 'dart:io';
@@ -12,6 +61,7 @@ import 'api_url.dart';
 class ApiMethods {
   late Map<String, String> headers;
   final bool? isSecondBaseUrl;
+  static int _requestCounter = 0;
 
   ApiMethods({Map<String, String>? header, this.isSecondBaseUrl}) {
     if (header == null) {
@@ -20,16 +70,11 @@ class ApiMethods {
         "Accept": "application/json",
       };
       if (AppSharedPreferences.getToken().isNotEmpty) {
-        // print(AppSharedPreferences.getToken());
         headers['Authorization'] = 'Bearer ${AppSharedPreferences.getToken()}';
       }
     } else {
       headers = header;
     }
-    print('Headerssssssssssssssssssssssssssssssssssssssssssssssssss');
-
-    print(headers);
-    print('Headerssssssssssssssssssssssssssssssssssssssssssssssssss');
   }
 
   //Filter Map From Incorrect Or Empty Values Function
@@ -59,44 +104,71 @@ class ApiMethods {
     return filteredMap;
   }
 
-  // Helper method to print formatted logs
-  void _printLog(String method, String url, Map<String, String>? headers, dynamic body, http.Response? response) {
-    print('\n' + '=' * 80);
-    print('🌐 API $method REQUEST');
-    print('=' * 80);
-
+  // Enhanced logging method with better formatting and separation
+  void _printApiLog(String method, String url, Map<String, String>? headers, dynamic body, http.Response? response, {String? additionalInfo}) {
+    _requestCounter++;
+    
+    print('\n' + '🚀' + '=' * 78 + '🚀');
+    print('📡 API REQUEST #$_requestCounter - $method');
+    if (additionalInfo != null) {
+      print('ℹ️  $additionalInfo');
+    }
+    print('🚀' + '=' * 78 + '🚀');
+    
+    // Print timestamp
+    print('⏰ TIMESTAMP: ${DateTime.now().toString()}');
+    print('');
+    
     // Print URL
-    print('📡 URL:');
+    print('🌐 URL:');
     print('   $url');
     print('');
-
+    
     // Print Headers
     if (headers != null && headers.isNotEmpty) {
-      print('📋 HEADERS:');
+      print('📋 REQUEST HEADERS:');
       headers.forEach((key, value) {
-        print('   $key: $value');
+        // Mask sensitive headers
+        if (key.toLowerCase().contains('authorization')) {
+          print('   $key: Bearer ***${value.substring(value.length - 4)}');
+        } else {
+          print('   $key: $value');
+        }
       });
       print('');
     }
-
+    
     // Print Request Body
     if (body != null) {
       print('📦 REQUEST BODY:');
       if (body is Map) {
         print('   ${JsonEncoder.withIndent('   ').convert(body)}');
-      } else {
+      } else if (body is String) {
         print('   $body');
+      } else {
+        print('   ${body.toString()}');
       }
       print('');
     }
-
+    
     // Print Response
     if (response != null) {
       print('📥 RESPONSE:');
       print('   Status Code: ${response.statusCode}');
       print('   Status Message: ${response.reasonPhrase}');
+      
+      // Color code status
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        print('   ✅ Status: SUCCESS');
+      } else if (response.statusCode >= 400 && response.statusCode < 500) {
+        print('   ⚠️  Status: CLIENT ERROR');
+      } else if (response.statusCode >= 500) {
+        print('   ❌ Status: SERVER ERROR');
+      } else {
+        print('   ℹ️  Status: INFO');
+      }
       print('');
-
+      
       // Print Response Headers
       if (response.headers.isNotEmpty) {
         print('📋 RESPONSE HEADERS:');
@@ -105,7 +177,7 @@ class ApiMethods {
         });
         print('');
       }
-
+      
       // Print Response Body
       if (response.body.isNotEmpty) {
         print('📦 RESPONSE BODY:');
@@ -117,11 +189,17 @@ class ApiMethods {
           // If not JSON, print as string
           print('   ${response.body}');
         }
+      } else {
+        print('📦 RESPONSE BODY: (Empty)');
       }
+      
+      // Print response size
+      print('');
+      print('📊 RESPONSE SIZE: ${response.body.length} characters');
     }
-
-    print('=' * 80);
-    print('');
+    
+    print('🚀' + '=' * 78 + '🚀');
+    print(''); // Extra line for better separation
   }
 
   //Using this function for all get requests
@@ -159,12 +237,14 @@ class ApiMethods {
     }
 
     // Print request log
-    _printLog('GET', finalUri.toString(), newHeaders, null, null);
+    _printApiLog('GET', finalUri.toString(), newHeaders, null, null, 
+        additionalInfo: 'Fetching data from server');
 
     final response = await http.get(finalUri, headers: newHeaders);
 
     // Print response log
-    _printLog('GET', finalUri.toString(), null, null, response);
+    _printApiLog('GET', finalUri.toString(), null, null, response, 
+        additionalInfo: 'Data retrieval completed');
 
     return response;
   }
@@ -195,18 +275,20 @@ class ApiMethods {
     }
 
     // Print request log
-    _printLog('POST', finalUri.toString(), headers, body, null);
+    _printApiLog('POST', finalUri.toString(), headers, body, null, 
+        additionalInfo: 'Sending data to server');
 
     final response = await http.post(finalUri,
         body: body != null ? jsonEncode(body) : null, headers: headers);
 
     // Print response log
-    _printLog('POST', finalUri.toString(), null, null, response);
+    _printApiLog('POST', finalUri.toString(), null, null, response, 
+        additionalInfo: 'Data submission completed');
 
     return response;
   }
 
-  //Using this function for all pu requests
+  //Using this function for all put requests
   //When the parameter does not needed set as empty value
   Future<http.Response> put(
       {required String url, body, required Map<String, dynamic> query}) async {
@@ -221,12 +303,14 @@ class ApiMethods {
     }
 
     // Print request log
-    _printLog('PUT', finalUri.toString(), headers, body, null);
+    _printApiLog('PUT', finalUri.toString(), headers, body, null, 
+        additionalInfo: 'Updating data on server');
 
     final response = await http.put(finalUri, body: jsonEncode(body), headers: headers);
 
     // Print response log
-    _printLog('PUT', finalUri.toString(), null, null, response);
+    _printApiLog('PUT', finalUri.toString(), null, null, response, 
+        additionalInfo: 'Data update completed');
 
     return response;
   }
@@ -239,12 +323,14 @@ class ApiMethods {
     Uri finalUri = ApiUrl(url, useSecondBaseUrl: isSecondBaseUrl).getLink();
 
     // Print request log
-    _printLog('DELETE', finalUri.toString(), headers, null, null);
+    _printApiLog('DELETE', finalUri.toString(), headers, null, null, 
+        additionalInfo: 'Deleting data from server');
 
     final response = await http.delete(finalUri, headers: headers, body: {});
 
     // Print response log
-    _printLog('DELETE', finalUri.toString(), null, null, response);
+    _printApiLog('DELETE', finalUri.toString(), null, null, response, 
+        additionalInfo: 'Data deletion completed');
 
     return response;
   }
@@ -277,41 +363,50 @@ class ApiMethods {
       multiPartRequest.fields[key.toString()] = value.toString();
     });
 
-    // Print request log
-    print('\n' + '=' * 80);
-    print('🌐 API POST MULTIFILE REQUEST');
-    print('=' * 80);
-    print('📡 URL:');
+    // Enhanced logging for multipart requests
+    _requestCounter++;
+    print('\n' + '🚀' + '=' * 78 + '🚀');
+    print('📡 API REQUEST #$_requestCounter - POST MULTIFILE');
+    print('ℹ️  Uploading files to server');
+    print('🚀' + '=' * 78 + '🚀');
+    print('⏰ TIMESTAMP: ${DateTime.now().toString()}');
+    print('');
+    print('🌐 URL:');
     print('   ${multiPartRequest.url}');
     print('');
-    print('📋 HEADERS:');
+    print('📋 REQUEST HEADERS:');
     multiPartRequest.headers.forEach((key, value) {
-      print('   $key: $value');
+      if (key.toLowerCase().contains('authorization')) {
+        print('   $key: Bearer ***${value.substring(value.length - 4)}');
+      } else {
+        print('   $key: $value');
+      }
     });
     print('');
-    print('📦 FILES:');
-    print('   ${files.length} files to upload');
+    print('📦 FILES TO UPLOAD:');
+    print('   Total files: ${files.length}');
     files.forEach((file) {
       print('   - ${basename(file.path)}');
     });
     print('');
-    print('📦 FIELDS:');
+    print('📦 FORM FIELDS:');
     data.forEach((key, value) {
       print('   $key: $value');
     });
-    print('=' * 80);
+    print('🚀' + '=' * 78 + '🚀');
     print('');
 
     http.StreamedResponse streamedResponse = await multiPartRequest.send();
     final response = await http.Response.fromStream(streamedResponse);
 
     // Print response log
-    _printLog('POST MULTIFILE', multiPartRequest.url.toString(), null, null, response);
+    _printApiLog('POST MULTIFILE', multiPartRequest.url.toString(), null, null, response, 
+        additionalInfo: 'File upload completed');
 
     return response;
   }
 
-  //Using this function for all post requests
+  //Using this function for all patch requests
   //When the parameter does not needed set as empty value
   Future<http.Response> patch(
       {required String url,
@@ -338,18 +433,28 @@ class ApiMethods {
     }
 
     // Print request log
-    _printLog('PATCH', finalUri.toString(), headers, body, null);
+    _printApiLog('PATCH', finalUri.toString(), headers, body, null, 
+        additionalInfo: 'Partially updating data on server');
 
     final response = await http.patch(finalUri,
         body: body != null ? jsonEncode(body) : null, headers: headers);
 
     // Print response log
-    _printLog('PATCH', finalUri.toString(), null, null, response);
+    _printApiLog('PATCH', finalUri.toString(), null, null, response, 
+        additionalInfo: 'Partial data update completed');
 
     return response;
   }
 
+  // Method to reset request counter (useful for testing or debugging)
+  static void resetRequestCounter() {
+    _requestCounter = 0;
+    print('🔄 API Request counter reset to 0');
+  }
 
-
+  // Method to get current request count
+  static int getCurrentRequestCount() {
+    return _requestCounter;
+  }
 
 }

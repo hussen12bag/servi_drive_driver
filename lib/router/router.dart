@@ -5,6 +5,8 @@ import 'package:servi_drive_driver/core/storage/shared/shared_pref.dart';
 import 'package:servi_drive_driver/feature/feature/auth/presentation/cubit/login/login_cubit.dart';
 import 'package:servi_drive_driver/feature/feature/auth/presentation/screen/login_screen.dart';
 import 'package:servi_drive_driver/feature/feature/home/presentation/cubit/pending_trips_cubit/pending_trips_cubit.dart';
+import 'package:servi_drive_driver/feature/feature/home/presentation/cubit/trip_details_cubit/trip_details_cubit.dart';
+import 'package:servi_drive_driver/feature/feature/home/presentation/screen/trip_details_screen.dart';
 import '../core/navigation/fade_builder_route.dart';
 import '../core/navigation/slid_up_builder_route.dart';
 import '../feature/feature/home/presentation/cubit/get_profile_cubit/get_profile_cubit.dart';
@@ -15,6 +17,7 @@ abstract class RouteNamedScreens {
   static String init =AppSharedPreferences.getToken().isEmpty? login: driverHome;
   static const String driverHome = "/driver-home";
   static const String login = "/login";
+  static const String tripDetails = "/trip-details";
 }
 
 abstract class AppRouter {
@@ -56,6 +59,15 @@ abstract class AppRouter {
               ),
             ],
             child: DriverHomeScreen(),
+          ),
+        );
+      case RouteNamedScreens.tripDetails:
+        CurrentRoute.currentRouteName = RouteNamedScreens.tripDetails;
+        final tripId = argument as String;
+        return FadeBuilderRoute(
+          page: BlocProvider(
+            create: (context) => di.sl<TripDetailsCubit>(),
+            child: TripDetailsScreen(tripId: tripId),
           ),
         );
     }

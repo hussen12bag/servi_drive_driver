@@ -20,6 +20,7 @@ class ApiPostUrl {
   static String resendOtp = "auth/resend-otp";
   static String forgotPassword = "auth/forgot-password";
   static String resetPassword = "auth/reset-password";
+  static String makeOffer = "offers";
 
 
 }
