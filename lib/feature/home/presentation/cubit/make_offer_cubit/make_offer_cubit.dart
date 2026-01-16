@@ -8,7 +8,7 @@ import 'make_offer_state.dart';
 
 class MakeOfferCubit extends Cubit<MakeOfferState> {
   final MakeOfferUseCase makeOfferUseCase;
-
+//test commit
   MakeOfferCubit({
     required this.makeOfferUseCase,
   }) : super(MakeOfferState.initial());
