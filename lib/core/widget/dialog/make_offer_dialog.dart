@@ -10,8 +10,8 @@ import '../../../../core/widget/button/main_app_button.dart';
 import '../../../../core/widget/loading/app_circular_progress_widget.dart';
 import '../../../../core/widget/snack_bar/note_message.dart';
 import '../../../../core/widget/text/app_text_widget.dart';
-import '../../../feature/feature/home/presentation/cubit/make_offer_cubit/make_offer_cubit.dart';
-import '../../../feature/feature/home/presentation/cubit/make_offer_cubit/make_offer_state.dart';
+import '../../../feature/home/presentation/cubit/make_offer_cubit/make_offer_cubit.dart';
+import '../../../feature/home/presentation/cubit/make_offer_cubit/make_offer_state.dart';
 
 typedef OnOfferSubmitted = void Function();
 
