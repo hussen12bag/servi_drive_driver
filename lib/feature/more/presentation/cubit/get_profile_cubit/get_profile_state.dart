@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import '../../../../../core/resource/cubit_status_manager.dart';
+import '../../../../../../core/resource/cubit_status_manager.dart';
 import '../../../domain/entity/response/profile_response_entity.dart';
 
 class GetProfileState extends Equatable {

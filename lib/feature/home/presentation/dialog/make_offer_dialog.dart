@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:servi_drive_driver/core/resource/cubit_status_manager.dart';
 import 'package:servi_drive_driver/core/widget/container/shimmer_container.dart';
@@ -12,7 +13,6 @@ import '../../../../core/resource/font_manager.dart';
 import '../../../../core/resource/size_manager.dart';
 import '../../../../core/widget/button/main_app_button.dart';
 import '../../../../core/widget/text/app_text_widget.dart';
-import '../cubit/trip_details_cubit/trip_details_cubit.dart';
 
 void showMakeOfferDialog({
   required BuildContext context,
@@ -26,7 +26,54 @@ void showMakeOfferDialog({
     context: context,
     barrierDismissible: true,
     builder: (context) {
-      return AlertDialog(
+      return StatefulBuilder(
+        builder: (context, setState) {
+          bool validatePrice(String value, {bool showError = false}) {
+            if (value.isEmpty) {
+              if (showError) {
+                NoteMessage.showErrorSnackBar(
+                  context: context,
+                  text: "Please enter an offer amount",
+                );
+              }
+              return false;
+            }
+            
+            final price = double.tryParse(value);
+            if (price == null) {
+              if (showError) {
+                NoteMessage.showErrorSnackBar(
+                  context: context,
+                  text: "Please enter a valid number",
+                );
+              }
+              return false;
+            }
+            
+            if (price <= 0) {
+              if (showError) {
+                NoteMessage.showErrorSnackBar(
+                  context: context,
+                  text: "Amount must be greater than 0",
+                );
+              }
+              return false;
+            }
+            
+            if (price > tripBudget.toDouble()) {
+              if (showError) {
+                NoteMessage.showErrorSnackBar(
+                  context: context,
+                  text: "Amount cannot exceed \$${tripBudget.toStringAsFixed(2)}",
+                );
+              }
+              return false;
+            }
+            
+            return true;
+          }
+          
+          return AlertDialog(
         shape: RoundedRectangleBorder(
             borderRadius:
                 BorderRadius.all(Radius.circular(AppRadiusManager.r10))),
@@ -97,9 +144,14 @@ void showMakeOfferDialog({
             TextField(
               controller: priceController,
               keyboardType: TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}')),
+              ],
               decoration: InputDecoration(
                 hintText: "enterYourOfferAmount".tr(),
                 prefixText: "\$ ",
+                helperText: "Max: \$${tripBudget.toStringAsFixed(2)}",
+                helperMaxLines: 1,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(AppRadiusManager.r8),
                   borderSide: BorderSide(color: AppColorManager.borderGrey),
@@ -194,17 +246,25 @@ void showMakeOfferDialog({
                       final priceText = priceController.text.trim();
                       final description = descriptionController.text.trim();
 
-                      if (priceText.isEmpty) {
-                        NoteMessage.showErrorSnackBar(
-                            context: context, text: "");
+                      // Validate before submitting
+                      if (!validatePrice(priceText, showError: true)) {
                         return;
                       }
 
                       final proposedPrice = double.tryParse(priceText);
                       if (proposedPrice == null || proposedPrice <= 0) {
                         NoteMessage.showErrorSnackBar(
-                            context: context, text: "");
+                          context: context,
+                          text: "Please enter a valid amount",
+                        );
+                        return;
+                      }
 
+                      if (proposedPrice > tripBudget.toDouble()) {
+                        NoteMessage.showErrorSnackBar(
+                          context: context,
+                          text: "Amount cannot exceed \$${tripBudget.toStringAsFixed(2)}",
+                        );
                         return;
                       }
 
@@ -227,6 +287,8 @@ void showMakeOfferDialog({
             ],
           ),
         ],
+          );
+        },
       );
     },
   );

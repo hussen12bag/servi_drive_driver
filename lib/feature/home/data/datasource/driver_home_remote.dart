@@ -4,10 +4,8 @@ import 'package:servi_drive_driver/core/api/api_links.dart';
 import 'package:servi_drive_driver/core/api/api_methods.dart';
 import 'package:servi_drive_driver/core/model/trip_data.dart';
 
-import '../../domain/entity/request/edit_profile_request_entity.dart';
-import '../../domain/entity/request/make_offer_request_entity.dart';
-import '../../domain/entity/request/upload_profile_image_request_entity.dart';
-import '../../domain/entity/response/my_trips_response_entity.dart';
+ import '../../domain/entity/request/make_offer_request_entity.dart';
+ import '../../domain/entity/response/my_trips_response_entity.dart';
 import '../../domain/entity/response/profile_response_entity.dart';
 
 abstract class DriverHomeRemote {
@@ -16,11 +14,10 @@ abstract class DriverHomeRemote {
     required int page,
     required int limit,
     List<int>? status,
+    bool? hasAcceptedOffer,
   });
   Future<ProfileResponseEntity> getProfile();
-  Future<bool> uploadProfileImage({required UploadProfileImageRequestEntity entity});
-  Future<bool> editProfile({required EditProfileRequestEntity entity});
-  Future<TripData> getTripDetails({required String tripId});
+    Future<TripData> getTripDetails({required String tripId});
   Future<bool> makeOffer({required MakeOfferRequestEntity entity});
 }
 
@@ -31,11 +28,13 @@ class DriverHomeRemoteImplement extends DriverHomeRemote {
     required int page,
     required int limit,
     List<int>? status,
+    bool? hasAcceptedOffer,
   }) async {
     final String base = ApiGetUrl.availableTrips;
 
     final uri = '$base?isUrgent=$isUrgent&page=$page&limit=$limit'
-        '${status != null && status.isNotEmpty ? status.map((s) => '&status=$s').join('') : ''}';
+        '${status != null && status.isNotEmpty ? status.map((s) => '&status=$s').join('') : ''}'
+        '${hasAcceptedOffer != null ? '&hasAcceptedOffer=$hasAcceptedOffer' : ''}';
 
     final response = await ApiMethods().get(url: uri);
 
@@ -59,30 +58,7 @@ class DriverHomeRemoteImplement extends DriverHomeRemote {
     }
   }
 
-  @override
-  Future<bool> uploadProfileImage({required UploadProfileImageRequestEntity entity}) async {
-    final response =
-    await ApiMethods().put(url: ApiPutUrl.uploadProfileImage, body: entity.toJson(), query: {});
-
-    if (ApiStatusCode.success().contains(response.statusCode)) {
-      return true;
-    } else {
-      throw ApiServerException(response: response);
-    }
-  }
-
-  @override
-  Future<bool> editProfile({required EditProfileRequestEntity entity}) async {
-    final response =
-    await ApiMethods().put(url: ApiPutUrl.editProfile, body: entity.toJson(), query: {});
-    
-    if (ApiStatusCode.success().contains(response.statusCode)) {
-      return true;
-    } else {
-      throw ApiServerException(response: response);
-    }
-  }
-
+  
   @override
   Future<TripData> getTripDetails({required String tripId}) async {
     final response = await ApiMethods().get(url: '${ApiGetUrl.tripDetails}/$tripId');

@@ -8,6 +8,8 @@ import 'package:servi_drive_driver/core/resource/icon_manager.dart';
 import 'package:servi_drive_driver/core/storage/shared/shared_pref.dart';
 import 'package:servi_drive_driver/core/widget/snack_bar/note_message.dart';
 import 'package:servi_drive_driver/feature/home/presentation/shimmer/home_app_bar_shiummer.dart';
+import 'package:servi_drive_driver/feature/more/presentation/cubit/get_profile_cubit/get_profile_cubit.dart';
+import 'package:servi_drive_driver/feature/more/presentation/cubit/get_profile_cubit/get_profile_state.dart';
 import 'package:servi_drive_driver/router/router.dart';
 
 import '../../../../core/resource/size_manager.dart';
@@ -17,8 +19,7 @@ import '../../../../core/resource/image_manager.dart';
 import '../../../../core/resource/size_manager.dart';
 import '../../../../core/widget/image/main_image_widget.dart';
 import '../../../../core/widget/text/app_text_widget.dart';
-import '../cubit/get_profile_cubit/get_profile_cubit.dart';
-import '../cubit/get_profile_cubit/get_profile_state.dart';
+ 
 
 class DriverHomeAppBar extends StatelessWidget {
   const DriverHomeAppBar({super.key});
@@ -42,6 +43,7 @@ class DriverHomeAppBar extends StatelessWidget {
           }
         },
         builder: (context, state) {
+          final profile = state.profile?.userId;
           if (state.status == CubitStatus.loading) {
             return HomeAppBarShimmer();
           }
@@ -59,8 +61,8 @@ class DriverHomeAppBar extends StatelessWidget {
                       color: AppColorManager.dotGrey,
                     ),
                     child: MainImageWidget(
-                      imageUrl: state.profile?.user?.image ?? "",
-                      imagePath: AppImageManager.placeholder,
+                       imagePath: AppImageManager.placeholder,
+                       imageUrl: profile?.image ?? '',
                     ),
                   ),
                   SizedBox(
@@ -73,7 +75,7 @@ class DriverHomeAppBar extends StatelessWidget {
                         height: AppHeightManager.h1,
                       ),
                       AppTextWidget(
-                        text: "${"hello".tr()} ${state.profile?.user?.fullName ?? ""}",
+                              text: "${"hello".tr()} ${ profile?.fullName ?? ""}",
                         color: AppColorManager.white,
                         fontSize: FontSizeManager.fs18,
                         fontWeight: FontWeight.w700,

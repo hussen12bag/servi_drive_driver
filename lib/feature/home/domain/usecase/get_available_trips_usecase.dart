@@ -14,12 +14,14 @@ class GetAvailableTripsUseCase {
     required int page,
     required int limit,
     List<int>? status,
+    bool? hasAcceptedOffer,
   }) async {
     return await repository.getAvailableTrips(
       isUrgent: isUrgent,
       page: page,
       limit: limit,
       status: status,
+      hasAcceptedOffer: hasAcceptedOffer,
     );
   }
 }

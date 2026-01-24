@@ -2,7 +2,7 @@ class ApiGetUrl {
 
   static String tripRoutes = "trip-routes/active";
   static String conditions = "preferred-conditions/active";
-  static String profile = "auth/profile";
+  static String profile = "driver-profile/my-profile";
   static String myTrips = "trip-requests/my-trips";
   static String tripDetails = "trip-requests";
   static String editTrip = "trip-requests";
@@ -21,6 +21,7 @@ class ApiPostUrl {
   static String forgotPassword = "auth/forgot-password";
   static String resetPassword = "auth/reset-password";
   static String makeOffer = "offers";
+    static String editProfile = "driver-profile";
 
 
 }
@@ -34,6 +35,5 @@ class ApiDeleteUrl {
 }
 class ApiPutUrl {
   static String uploadProfileImage = "user/image";
-  static String editProfile = "user/profile";
 
 }

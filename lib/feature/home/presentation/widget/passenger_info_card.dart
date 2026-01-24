@@ -40,7 +40,8 @@ class PassengerInfoCard extends StatelessWidget {
                   color: AppColorManager.darkMainColor,
                 ),
                 child: MainImageWidget(
-                  imagePath: trip.passengerId?.image ?? AppImageManager.placeholder,
+                  imageUrl: trip.passengerId?.image ?? '',
+                  imagePath: AppImageManager.placeholder,
                 ),
               ),
               SizedBox(width: AppWidthManager.w1Point8),

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/api/api_error/api_error.dart';
-import '../../../../../core/api/api_error/api_failures.dart';
-import '../../../../../core/resource/cubit_status_manager.dart';
+import '../../../../../../core/api/api_error/api_error.dart';
+import '../../../../../../core/resource/cubit_status_manager.dart';
 import '../../../domain/usecase/get_profile_usecase.dart';
 import 'get_profile_state.dart';
 

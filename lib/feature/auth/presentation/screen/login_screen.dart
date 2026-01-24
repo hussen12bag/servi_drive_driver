@@ -39,7 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
           }
           if (state.status == CubitStatus.success) {
               Navigator.of(context).pushNamedAndRemoveUntil(
-                RouteNamedScreens.driverHome,
+                RouteNamedScreens.main,
                 (route) => false,
               );
 

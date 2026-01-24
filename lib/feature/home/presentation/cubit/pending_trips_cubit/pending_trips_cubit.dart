@@ -18,6 +18,7 @@ class PendingTripsCubit extends Cubit<PendingTripsState> {
     bool isRefresh = false,
     bool isUrgent = false,
     List<int>? status,
+    bool? hasAcceptedOffer,
   }) async {
     status = [int.tryParse(EnumManager.pendingTripCode) ?? 1];
 
@@ -37,6 +38,7 @@ class PendingTripsCubit extends Cubit<PendingTripsState> {
       page: state.currentPage,
       limit: 10,
       status: status,
+      hasAcceptedOffer: hasAcceptedOffer,
     );
 
     if (isClosed) return;
@@ -69,17 +71,29 @@ class PendingTripsCubit extends Cubit<PendingTripsState> {
   void loadMore(
       {required BuildContext context,
       bool isUrgent = false,
-      List<int>? status}) {
+      List<int>? status,
+      bool? hasAcceptedOffer}) {
     if (!state.hasReachedMax && state.status != CubitStatus.loading) {
-      getPendingTrips(context: context, isUrgent: isUrgent, status: status);
+      getPendingTrips(
+        context: context, 
+        isUrgent: isUrgent, 
+        status: status,
+        hasAcceptedOffer: hasAcceptedOffer,
+      );
     }
   }
 
   void refresh(
       {required BuildContext context,
       bool isUrgent = false,
-      List<int>? status}) {
+      List<int>? status,
+      bool? hasAcceptedOffer}) {
     getPendingTrips(
-        context: context, isRefresh: true, isUrgent: isUrgent, status: status);
+      context: context, 
+      isRefresh: true, 
+      isUrgent: isUrgent, 
+      status: status,
+      hasAcceptedOffer: hasAcceptedOffer,
+    );
   }
 }

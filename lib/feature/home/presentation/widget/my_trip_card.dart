@@ -70,7 +70,9 @@ class MyTripCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 AppTextWidget(
-                  text: trip.routeId?.routeName ?? "",
+                  text: trip.routeId?.getLocalizedRouteName(
+                    context.locale.languageCode
+                  ) ?? "",
                   fontWeight: FontWeight.w700,
                   fontSize: FontSizeManager.fs17,
                 ),

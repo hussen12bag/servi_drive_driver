@@ -21,6 +21,10 @@ class EditProfileRequestEntity {
     _carImages = carImages;
 }
 
+  set carBrand(String ?value) {
+    _carBrand = value;
+  }
+
   EditProfileRequestEntity.fromJson(dynamic json) {
     _carBrand = json['carBrand'];
     _carCondition = json['carCondition'];
@@ -60,4 +64,19 @@ EditProfileRequestEntity copyWith({  String? carBrand,
     return map;
   }
 
+  set carCondition(String ?value) {
+    _carCondition = value;
+  }
+
+  set numberOfSeats(num ?value) {
+    _numberOfSeats = value;
+  }
+
+  set plateNumber(String? value) {
+    _plateNumber = value;
+  }
+
+  set carImages(List<String> ?value) {
+    _carImages = value;
+  }
 }

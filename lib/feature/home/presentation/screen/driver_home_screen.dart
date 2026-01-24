@@ -7,8 +7,7 @@ import 'package:servi_drive_driver/core/widget/empty/empty_widget.dart';
 import 'package:servi_drive_driver/core/widget/loading/app_circular_progress_widget.dart';
 import 'package:servi_drive_driver/core/widget/snack_bar/note_message.dart';
 
-import '../cubit/get_profile_cubit/get_profile_cubit.dart';
-import '../cubit/pending_trips_cubit/pending_trips_cubit.dart';
+ import '../cubit/pending_trips_cubit/pending_trips_cubit.dart';
 import '../cubit/pending_trips_cubit/pending_trips_state.dart';
 import '../widget/driver_home_app_bar.dart';
 import '../widget/my_trip_card.dart';
@@ -78,7 +77,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
         builder: (context, state) {
           return RefreshIndicator(
             onRefresh: () async {
-              context.read<GetProfileCubit>().getProfile(context: context);
+              
               context
                   .read<PendingTripsCubit>()
                   .refresh(context: context, isUrgent: selectTabBarIndex == 1, status: const [1]);

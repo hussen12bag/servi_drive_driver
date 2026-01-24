@@ -134,7 +134,7 @@ void showMakeOfferDialog({
                       height: AppHeightManager.h5,
                       onTap: () {
                         final offerAmount = double.tryParse(offerController.text);
-                        if (offerAmount != null && offerAmount > 0) {
+                        if (offerAmount != null && offerAmount > 0 && offerAmount <= tripBudget) {
                           context.read<MakeOfferCubit>().makeOffer(
                             context: context,
                             tripId: tripId,

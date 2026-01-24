@@ -29,38 +29,69 @@ class MainImageWidget extends StatelessWidget {
   final BoxShape? shape;
   final BorderRadiusGeometry? borderRadius;
 
+  bool _isUrl(String? path) {
+    if (path == null) return false;
+    return path.startsWith('http://') || path.startsWith('https://');
+  }
+
   @override
   Widget build(BuildContext context) {
-    return imageUrl.isNotEmpty
-        ? CachedNetworkImage(
-      imageUrl: imageUrl,
-      width: width,
-      fit: fit ?? BoxFit.cover,
-      errorWidget: (context, url, error) => Image.asset(
-        AppImageManager.placeholder,
+    // Priority 1: Use imageUrl if provided
+    if (imageUrl.isNotEmpty) {
+      return CachedNetworkImage(
+        imageUrl: imageUrl,
+        width: width,
+        height: height,
         fit: fit ?? BoxFit.cover,
-      ),
-      progressIndicatorBuilder: (context, url, progress) {
-        return const MainProgressImageWidget();
-      },
-    )
-        : imagePath != null
-        ? Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        borderRadius: borderRadius,
-        image: DecorationImage(
-          image: Image.asset(
-            imagePath!,
+        errorWidget: (context, url, error) => Image.asset(
+          AppImageManager.placeholder,
+          fit: fit ?? BoxFit.cover,
+          width: width,
+          height: height,
+        ),
+        progressIndicatorBuilder: (context, url, progress) {
+          return MainProgressImageWidget(width: width, height: height);
+        },
+      );
+    }
+    
+    // Priority 2: Use imagePath if provided
+    if (imagePath != null) {
+      // Check if imagePath is actually a URL
+      if (_isUrl(imagePath)) {
+        return CachedNetworkImage(
+          imageUrl: imagePath!,
+          width: width,
+          height: height,
+          fit: fit ?? BoxFit.cover,
+          errorWidget: (context, url, error) => Image.asset(
+            AppImageManager.placeholder,
+            fit: fit ?? BoxFit.cover,
             width: width,
             height: height,
-          ).image,
-          fit: fit ?? BoxFit.cover,
+          ),
+          progressIndicatorBuilder: (context, url, progress) {
+            return MainProgressImageWidget(width: width, height: height);
+          },
+        );
+      }
+      
+      // Otherwise, treat it as a local asset
+      return Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          borderRadius: borderRadius,
+          image: DecorationImage(
+            image: AssetImage(imagePath!),
+            fit: fit ?? BoxFit.cover,
+          ),
         ),
-      ),
-    )
-        : const MainProgressImageWidget();
+      );
+    }
+    
+    // Priority 3: Show placeholder
+    return MainProgressImageWidget(width: width, height: height);
   }
 }
 

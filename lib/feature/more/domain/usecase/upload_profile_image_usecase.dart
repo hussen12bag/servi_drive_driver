@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
-import '../../../../core/api/api_error/api_failures.dart';
+import '../../../../../core/api/api_error/api_failures.dart';
+import '../repository/more_repository.dart';
 import '../entity/request/upload_profile_image_request_entity.dart';
-import '../repository/driver_home_repository.dart';
 
 class UploadProfileImageUsecase {
-  final DriverHomeRepository repository;
+  final MoreRepository repository;
 
   UploadProfileImageUsecase({required this.repository});
 

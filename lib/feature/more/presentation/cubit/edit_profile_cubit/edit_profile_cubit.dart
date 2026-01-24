@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/api/api_error/api_error.dart';
-import '../../../../../core/api/api_error/api_failures.dart';
-import '../../../../../core/resource/cubit_status_manager.dart';
-import '../../../domain/entity/request/upload_profile_image_request_entity.dart';
-import '../../../domain/usecase/upload_profile_image_usecase.dart';
-import 'upload_profile_image_state.dart';
+import '../../../../../../core/api/api_error/api_error.dart';
+import '../../../../../../core/api/api_error/api_failures.dart';
+import '../../../../../../core/resource/cubit_status_manager.dart';
+import '../../../domain/entity/request/edit_profile_request_entity.dart';
+import '../../../domain/usecase/edit_profile_usecase.dart';
+import 'edit_profile_state.dart';
 
-class UploadProfileImageCubit extends Cubit<UploadProfileImageState> {
-  final UploadProfileImageUsecase usecase;
+class EditProfileCubit extends Cubit<EditProfileState> {
+  final EditProfileUsecase usecase;
 
-  UploadProfileImageCubit({
+  EditProfileCubit({
     required this.usecase,
-  }) : super(UploadProfileImageState.initial());
+  }) : super(EditProfileState.initial());
 
-  void uploadProfileImage({
+  void editProfile({
     required BuildContext context,
-    required UploadProfileImageRequestEntity entity,
+    required EditProfileRequestEntity entity,
   }) async {
     emit(state.copyWith(status: CubitStatus.loading));
     

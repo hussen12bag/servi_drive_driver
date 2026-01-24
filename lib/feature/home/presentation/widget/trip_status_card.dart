@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/model/trip_data.dart';
@@ -21,7 +22,9 @@ class TripStatusCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           AppTextWidget(
-            text: trip.routeId?.routeName ?? "",
+            text: trip.routeId?.getLocalizedRouteName(
+              context.locale.languageCode
+            ) ?? "",
             fontWeight: FontWeight.w700,
             fontSize: FontSizeManager.fs20,
           ),
